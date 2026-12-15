@@ -50,7 +50,7 @@ export const products: Product[] = [
     accentLight: '#f0fdf4',
     features: [
       { title: 'Full Lifecycle Tracking', body: 'Follow every crop from seed propagation through harvest, post-harvest processing, testing, packaging, and distribution — with complete weight accountability at every handoff.' },
-      { title: 'Compliance Automation', body: 'Missouri Certified Seed-to-Sale Provider. Two-way METRC integration for harvest sync, plant counts, test result retrieval, destruction tasks, and package barcode verification — always audit-ready. GrowerIQ support for Missouri is in progress.' },
+      { title: 'Missouri-Certified Compliance', body: 'Missouri Certified Seed-to-Sale Provider, ready for the state\'s move to GrowerIQ (integration in progress). Two-way METRC integration today for harvest sync, plant counts, test result retrieval, destruction tasks, and package barcode verification — always audit-ready.' },
       { title: 'Multi-Department Coordination', body: 'Cultivation, harvest, post-harvest, hash lab, pre-roll, and testing all operate in one unified platform with role-based access and department-scoped task management.' },
       { title: 'Real-Time Hardware Integration', body: 'Direct Web Serial connections to industrial scales and live Growlink sensor data keep your team working from ground truth, not estimates.' },
       { title: 'Hash Lab & Extractions', body: 'Full ice water extraction and rosin production workflow — from frozen intake through washing, pressing, melt, distillate allocation, and cartridge filling.' },
@@ -88,7 +88,7 @@ export const products: Product[] = [
     ],
     integrations: [
       { name: 'METRC', description: 'State-mandated track-and-trace, read and write — harvest sync, plant counts, test results, destruction tasks, and package barcode verification.' },
-      { name: 'GrowerIQ', description: 'Missouri\'s incoming state track-and-trace system. Integration in progress.' },
+      { name: 'GrowerIQ', description: 'Missouri\'s new statewide track-and-trace system, replacing METRC. Integration in progress, with the same harvest, tag and lab-result workflows as METRC.' },
       { name: 'Growlink', description: 'Real-time hardware controller, module, and sensor readings with 60-second polling, historical charts, and out-of-range alerts.' },
       { name: 'LeafLink', description: 'Read-only B2B wholesale orders and inventory with a 30-minute background cache, order queue, and product image caching.' },
       { name: 'SensorPush', description: 'Environmental monitoring — real-time temperature, humidity, and CO₂ with gateway status, alert thresholds, and historical trends.' },

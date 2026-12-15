@@ -16,7 +16,7 @@ import myKpis from '../assets/screens/my-kpis.png'
 const hub = products.find((p) => p.id === 'hub')!
 
 const labelPoints = [
-  'Pulls potency and terpene results from METRC by source package tag',
+  'Pulls potency and terpene results from METRC by source package tag (GrowerIQ for Missouri in progress)',
   'Shows them beside the results stored in Testing and flags any mismatch',
   'Calculates per-serving dose for each product size',
   'Exports Bartender-ready label files, with a proofing mode',
@@ -59,8 +59,8 @@ export default function HubPage() {
               <span className={ui.kicker}>Product</span>
               <h1 className={`${ui.h1} ${styles.heroTitle}`}>HarvestHub</h1>
               <p className={ui.lede}>
-                Facility software for licensed cannabis cultivation and manufacturing. It follows each batch from the METRC
-                harvest through drying, trim, testing and packaging to fulfillment, with weights recorded at every hand-off.
+                Facility software for licensed cannabis cultivation and manufacturing. It follows each batch from the state
+                track-and-trace harvest (METRC today, GrowerIQ for Missouri in progress) through drying, trim, testing and packaging to fulfillment, with weights recorded at every hand-off.
               </p>
               <div className={styles.heroActions}>
                 <Link to="/demo" className={ui.btn}>
