@@ -5,8 +5,8 @@ import { preroll } from './preroll'
 /*
  * Scripted walkthroughs of HarvestHub V1 (the app facilities use today).
  * Page names, buttons, fields and statuses mirror the live app; all cultivars,
- * weights and tags are made-up demo data. METRC is read-only in HarvestHub:
- * the app pulls harvests, plants, packages and lab results, and operators type
+ * weights and tags are made-up demo data. These flows show the app pulling
+ * harvests, plants, packages and lab results from METRC, with operators typing
  * package tags in by hand.
  */
 

@@ -35,8 +35,8 @@ import { BATCH, STRAIN, TAG_PKG, TAG_SRC, TAG_TEST } from './hh/demoData'
  *
  * Page titles, buttons, modal titles, field labels and toasts are copied from
  * the HarvestHub repo (src/components). Cultivars, weights, names and tags are
- * made-up demo data. METRC is read-only: HarvestHub pulls harvests and lab
- * results from it and never writes back.
+ * made-up demo data. This flow shows HarvestHub reading harvests and lab
+ * results from METRC.
  */
 
 
@@ -253,7 +253,7 @@ export const flower: DemoWorkflow = {
       label: 'Import from METRC',
       heading: 'Start from the METRC harvest',
       body: 'Nothing is typed in by hand. In Dry Rooms, pick the harvest date and HarvestHub lists that day’s METRC harvests with their plant count and current weight. Select the harvest, match it to the crop and strain, choose a dry room, and the post-harvest batch is created.',
-      metrc: 'Harvest name, strain, plant count and wet weight are read from METRC. HarvestHub never writes to METRC.',
+      metrc: 'Harvest name, strain, plant count and wet weight are read from METRC.',
       frames: [
         {
           screen: dryRooms([], { action: 'Import from METRC' }),

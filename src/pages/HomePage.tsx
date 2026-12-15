@@ -24,7 +24,7 @@ import allocate from '../assets/screens/allocate.jpg'
 import facility from '../assets/Aug_22_2025_E.jpg'
 import myKpis from '../assets/screens/my-kpis.png'
 
-const capabilities = ['METRC sync (read-only)', 'LeafLink inventory', 'USB scale capture', 'Growlink & SensorPush sensors', 'Employee KPIs on every badge']
+const capabilities = ['Two-way METRC sync', 'LeafLink inventory', 'USB scale capture', 'Growlink & SensorPush sensors', 'Employee KPIs on every badge']
 
 const stages = [
   { n: '01', name: 'Import', line: 'Start the batch from the METRC harvest: plant count and wet weight included.' },
@@ -79,7 +79,8 @@ const departments: { icon: ComponentType<IconProps>; name: string; line: string 
 ]
 
 const integrations = [
-  { name: 'METRC', what: 'Harvests, plants, packages and lab results', note: 'read-only' },
+  { name: 'METRC', what: 'Harvests, plants, packages and lab results', note: 'read & write' },
+  { name: 'GrowerIQ', what: 'Missouri state track-and-trace', note: 'in progress' },
   { name: 'LeafLink', what: 'Wholesale inventory and orders', note: 'read-only' },
   { name: 'Ohaus scales', what: 'USB weight capture with stable readings', note: 'web serial' },
   { name: 'Growlink', what: 'Room controllers and sensor readings', note: 'live' },
@@ -225,8 +226,8 @@ export default function HomePage() {
               <span className={ui.kicker}>Integrations</span>
               <h2 className={ui.h2}>Connected to what the floor already uses.</h2>
               <p className={`${ui.body} ${styles.splitBody}`}>
-                METRC stays the system of record. HarvestHub reads from it and never writes back, so nothing is filed
-                without a person doing it in METRC.
+                HarvestHub is a Missouri Certified Seed-to-Sale Provider. It reads from and writes to METRC, so work done
+                on the floor reaches the state system without re-keying. GrowerIQ support for Missouri is in progress.
               </p>
             </div>
             <dl className={styles.integrations}>
