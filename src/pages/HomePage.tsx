@@ -24,14 +24,14 @@ import allocate from '../assets/screens/allocate.jpg'
 import facility from '../assets/Aug_22_2025_E.jpg'
 import myKpis from '../assets/screens/my-kpis.png'
 
-const capabilities = ['METRC sync (read-only)', 'LeafLink inventory', 'USB scale capture', 'Growlink & SensorPush sensors', 'Employee KPIs on every badge']
+const capabilities = ['Missouri Certified Seed-to-Sale Provider', 'Two-way METRC sync', 'GrowerIQ for Missouri (in progress)', 'LeafLink inventory', 'USB scale capture', 'Growlink & SensorPush sensors', 'Employee KPIs on every badge']
 
 const stages = [
-  { n: '01', name: 'Import', line: 'Start the batch from the METRC harvest: plant count and wet weight included.' },
+  { n: '01', name: 'Import', line: 'Start the batch from the state track-and-trace harvest: plant count and wet weight included.' },
   { n: '02', name: 'Dry & buck', line: 'Moisture and water activity logged before a crew starts bucking.' },
   { n: '03', name: 'Sort & cure', line: 'AAA, A and B weighed with tote counts, then a timed burp checklist.' },
   { n: '04', name: 'Trim & QC', line: 'Bags handed out and weighed back by grade, then photos and microbials.' },
-  { n: '05', name: 'Test', line: 'Testing batches tagged and sent; results pulled from METRC.' },
+  { n: '05', name: 'Test', line: 'Testing batches tagged and sent; results pulled from the state system.' },
   { n: '06', name: 'Allocate & pack', line: 'Split tested flower into product lines and print verified labels.' },
   { n: '07', name: 'Check in', line: 'Unit counts confirmed against packaging before inventory is released.' },
 ]
@@ -46,7 +46,7 @@ const features = [
   },
   {
     kicker: 'Testing',
-    title: 'Lab results come from METRC.',
+    title: 'Lab results come from the state system.',
     body: 'Potency, terpenes and the COA are pulled by source tag and reviewed before a batch can be allocated. The Label Creator checks them again before a single label prints.',
     img: testResults,
     alt: 'HarvestHub Test Results screen searching METRC',
@@ -73,13 +73,19 @@ const departments: { icon: ComponentType<IconProps>; name: string; line: string 
   { icon: Flower, name: 'Post-harvest flower', line: 'Dry rooms through packaging, one batch at a time.' },
   { icon: Flask, name: 'Hash lab', line: 'Fresh frozen, washing, pressing, rosin and jarring.' },
   { icon: Cylinder, name: 'Pre-roll', line: 'Allocation, grind, machine runs, sort/fix/pack, labeling.' },
-  { icon: TestTube, name: 'Testing', line: 'Testing batches, lab hand-off and METRC results.' },
+  { icon: TestTube, name: 'Testing', line: 'Testing batches, lab hand-off and state lab results.' },
   { icon: Truck, name: 'Fulfillment', line: 'Check-in, LeafLink orders and inventory release.' },
   { icon: UsersThree, name: 'People & tasks', line: 'Attendance, task tracking and daily messages.' },
 ]
 
+const stateSystems = [
+  { name: 'METRC', what: 'Harvests, plants, packages, lab results and destruction, in both directions', note: 'live · read & write' },
+  { name: 'GrowerIQ', what: 'The same imports, tags and lab results against Missouri’s new system', note: 'in progress' },
+]
+
 const integrations = [
-  { name: 'METRC', what: 'Harvests, plants, packages and lab results', note: 'read-only' },
+  { name: 'METRC', what: 'Harvests, plants, packages and lab results', note: 'read & write' },
+  { name: 'GrowerIQ', what: "Missouri's new state track-and-trace, with the same workflows as METRC", note: 'in progress' },
   { name: 'LeafLink', what: 'Wholesale inventory and orders', note: 'read-only' },
   { name: 'Ohaus scales', what: 'USB weight capture with stable readings', note: 'web serial' },
   { name: 'Growlink', what: 'Room controllers and sensor readings', note: 'live' },
@@ -94,14 +100,15 @@ export default function HomePage() {
         {/* ── Hero ─────────────────────────────────────────── */}
         <section className={styles.hero}>
           <div className={ui.wrap}>
-            <span className={ui.kicker}>HarvestHub · for licensed cultivation &amp; manufacturing</span>
+            <span className={ui.kicker}>HarvestHub · Missouri Certified Seed-to-Sale Provider</span>
             <h1 className={`${ui.h1} ${styles.heroTitle}`}>
-              Every gram <span className={ui.serif}>accounted for</span>, from METRC harvest to finished package.
+              Every gram <span className={ui.serif}>accounted for</span>, from state-tracked harvest to finished package.
             </h1>
             <div className={styles.heroRow}>
               <p className={ui.lede}>
                 HarvestHub runs the floor of a cannabis facility: dry rooms, bucking, sorting, trim, testing, packaging and
-                fulfillment. Batches start from the METRC harvest, and every hand-off is weighed.
+                fulfillment. Batches start from the harvest in your state&rsquo;s track-and-trace system (METRC today, with
+                GrowerIQ for Missouri in progress), and every hand-off is weighed.
               </p>
               <div className={styles.heroActions}>
                 <Link to="/demo" className={ui.btn}>
@@ -126,6 +133,33 @@ export default function HomePage() {
             {capabilities.map((c) => <span key={c} className={ui.mono}>{c}</span>)}
           </div>
         </div>
+
+        {/* ── Missouri / GrowerIQ ──────────────────────────── */}
+        <section className={`${styles.section} ${styles.band}`}>
+          <div className={`${ui.wrap} ${styles.split}`}>
+            <div>
+              <span className={ui.kicker}>Missouri · Certified Seed-to-Sale Provider</span>
+              <h2 className={ui.h2}>Ready for Missouri&rsquo;s move to <span className={ui.serif}>GrowerIQ</span>.</h2>
+              <p className={`${ui.body} ${styles.splitBody}`}>
+                Missouri is replacing METRC with GrowerIQ as its statewide track-and-trace system. HarvestHub is a
+                Missouri Certified Seed-to-Sale Provider: it reads from and writes to METRC today, and our GrowerIQ
+                integration is in progress, so your floor keeps the same workflows when the state switches.
+              </p>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={`${ui.btnLink} ${styles.moLink}`}>
+                Plan your GrowerIQ switch with us <ArrowRight size={16} className={ui.arrow} />
+              </a>
+            </div>
+            <dl className={styles.integrations}>
+              {stateSystems.map((x) => (
+                <div key={x.name} className={styles.integration}>
+                  <dt>{x.name}</dt>
+                  <dd>{x.what}</dd>
+                  <dd className={ui.mono}>{x.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
 
         {/* ── How a batch moves ────────────────────────────── */}
         <section className={styles.section}>
@@ -225,8 +259,8 @@ export default function HomePage() {
               <span className={ui.kicker}>Integrations</span>
               <h2 className={ui.h2}>Connected to what the floor already uses.</h2>
               <p className={`${ui.body} ${styles.splitBody}`}>
-                METRC stays the system of record. HarvestHub reads from it and never writes back, so nothing is filed
-                without a person doing it in METRC.
+                HarvestHub is a Missouri Certified Seed-to-Sale Provider. It reads from and writes to METRC, so work done
+                on the floor reaches the state system without re-keying. GrowerIQ support for Missouri is in progress.
               </p>
             </div>
             <dl className={styles.integrations}>

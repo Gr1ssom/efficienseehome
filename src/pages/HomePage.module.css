@@ -229,6 +229,8 @@
 
 .splitBody { margin-top: 20px; max-width: 440px; }
 
+.moLink { margin-top: 24px; }
+
 .integrations {
   border-top: 1px solid var(--ink);
 }
